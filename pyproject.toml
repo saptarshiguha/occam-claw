@@ -1,17 +1,19 @@
 [project]
 name = "occam-claw"
-version = "0.1.0"
+version = "0.2.0"
+description = "Personal AI assistant framework — multi-channel, multi-model, plugin-based"
 requires-python = ">=3.12"
 dependencies = [
-    "boto3",
-    "ddgs",
     "aiohttp>=3.9",
-    "google-api-python-client",
-    "google-auth",
+    "ddgs",
 ]
 
 [project.scripts]
+occam-agent = "occam.app:cli"
+# Legacy entry point (original occam-claw)
 occam = "occam:main_cli"
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]
+# Original occam-claw dependencies (for backward compat)
+legacy = ["boto3", "google-api-python-client", "google-auth"]

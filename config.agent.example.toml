@@ -1,0 +1,72 @@
+# occam-agent configuration
+# Copy to config.toml and edit for your setup.
+
+# ---------------------------------------------------------------------------
+# LLM — via OpenRouter (supports Claude, Gemini, GPT, Llama, etc.)
+# ---------------------------------------------------------------------------
+[llm]
+api_key_env = "OPENROUTER_API_KEY"          # env var holding your API key
+base_url = "https://openrouter.ai/api/v1"   # or any OpenAI-compatible endpoint
+
+# Model — use a short alias or a raw OpenRouter model ID
+# Aliases: claude-sonnet, claude-opus, gemini-pro, gemini-flash
+model = "claude-sonnet"
+# model = "anthropic/claude-sonnet-4"      # equivalent raw ID
+# model = "google/gemini-2.5-pro"          # switch to Gemini
+
+# ---------------------------------------------------------------------------
+# Agent behaviour
+# ---------------------------------------------------------------------------
+[agent]
+confirmation = true                          # require user approval before tool calls
+system_prompt = ""                           # extra instructions appended to system prompt
+
+# ---------------------------------------------------------------------------
+# Channels — at least one must be enabled
+# ---------------------------------------------------------------------------
+[channels.cli]
+enabled = true                               # interactive REPL — good for testing
+
+[channels.signal]
+enabled = false
+number = "+1234567890"                       # your Signal phone number
+api_url = "http://localhost:8080"            # signal-cli-rest-api URL
+allowed_senders = ["+1234567890"]            # only accept messages from these numbers
+
+[channels.email]
+enabled = false
+imap_host = "imap.gmail.com"
+imap_port = 993
+user = "you@gmail.com"
+password_env = "OCCAM_EMAIL_PASSWORD"        # env var for IMAP password / app-password
+allowed_senders = ["you@gmail.com"]
+poll_interval = 60                           # seconds between IMAP checks
+
+[channels.imessage]
+enabled = false
+allowed_senders = ["+1234567890", "you@icloud.com"]  # phone numbers or Apple IDs
+poll_interval = 5                            # seconds between chat.db checks
+
+# ---------------------------------------------------------------------------
+# Plugins — tool groups the assistant can use
+# ---------------------------------------------------------------------------
+[plugins.calendar]
+enabled = true
+default_calendar = "Home"                    # Calendar.app calendar name for new events
+default_reminder_list = "Reminders"          # Reminders.app list name
+
+[plugins.email]
+enabled = true
+# Map friendly names to Mail.app account names (use list_mailboxes tool to discover)
+[plugins.email.accounts]
+work = "Google - work@company.com"
+personal = "iCloud"
+
+[plugins.search]
+enabled = true
+
+# ---------------------------------------------------------------------------
+# Storage
+# ---------------------------------------------------------------------------
+[store]
+data_dir = "data/conversations"
